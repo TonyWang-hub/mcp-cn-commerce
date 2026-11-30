@@ -19,7 +19,7 @@
 # Use:  pip install -r requirements-lock.txt
 mcp==2.3.0
 mcp-types==2.3.0
-httpx==0.28.1
+httpx==0.29.0
 annotated-types==0.8.0
 anyio==4.16.0
 attrs==26.1.0

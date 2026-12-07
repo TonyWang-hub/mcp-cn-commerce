@@ -34,7 +34,7 @@ httpx2==2.17.1
 idna==3.21
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
-opentelemetry-api==1.45.2
+opentelemetry-api==1.45.3
 pycparser==3.12
 # pydantic-core is pinned exactly by the pydantic release metadata.
 # Update the parent to move core to its required compatible version.

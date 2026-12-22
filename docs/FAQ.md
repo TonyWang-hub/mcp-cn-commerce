@@ -39,9 +39,19 @@ Eligibility depends on the actual developer identity, application category, requ
 3. Complete seller authorization using the applicable official flow. Registration alone does not guarantee API permissions or a sandbox/test token.
 4. Configure credentials on the controlled deployment: the Core MCP process uses `TAOBAO_APP_KEY`, `TAOBAO_APP_SECRET`, `TAOBAO_ACCESS_TOKEN`; SDK hosts pass an explicit credential snapshot. The host manages expiry and renewal.
 
-### Can a 个人店 / 个人 C 店 (individual store) use it?
+### Can a 个人店 / 个人 C 店 (individual store) or 淘宝企业店铺 (Taobao enterprise store) use it?
 
-Earlier wording that personal stores generally could not obtain order permissions was too categorical and lacked evidence for the specific application. Store type alone is insufficient; use the console's actual application and permission decision. To investigate a blocker, share the application category, API name, environment and a redacted error code/screenshot. Do not post secrets, tokens, authorization codes or buyer details.
+Do **not** assume that individual C-stores (`个人店` / `个人 C 店`) or Taobao enterprise stores (`淘宝企业店铺`) can directly obtain Taobao Open Platform (TOP) order API permissions. Withdrawing earlier categorical wording only meant store type alone should not be treated as a blanket guarantee either way without checking the console — it does **not** mean individual or Taobao enterprise stores are eligible to apply directly for TOP order APIs.
+
+- **Self-developed merchant entry limits**: On [open.taobao.com](https://open.taobao.com/), the `自研商家 / 商家后台系统` (merchant self-developed backend system) application entry is commonly restricted to **Tmall stores (`天猫店铺`)** and typically requires matching corporate software copyright (`软著`) plus Alibaba Cloud Jushita (`聚石塔`) deployment. Ordinary Taobao C-stores and many Taobao enterprise stores are blocked at this entry point.
+- **Verify in the TOP console first**: Sign in under the actual applicant entity, inspect all available application categories in the TOP console, and open an official TOP support ticket to confirm whether any non-Tmall category or whitelist applies to your store and requested APIs.
+- **Practical alternatives if direct self-developed TOP access is unavailable**:
+  - **Service Market ISV ERP**: Subscribe to an ISV ERP on the Taobao/Qianniu Service Market (`卖家服务市场`) that supports Taobao enterprise stores and exposes its own Open API or webhooks. Note that third-party ERP Open APIs do **not** plug directly into this repository's native TOP adapter and require integrating with that ERP's API separately.
+  - **Third-party ISV application**: Applying as a third-party ISV carries higher compliance, software copyright (`软著`), and Jushita (`聚石塔`) hosting requirements, and is rarely practical for single-shop self-use.
+  - **Lightweight non-API workflows**: For low-volume internal lookup, Qianniu (`千牛`) export or RPA workflows may be more practical (outside the scope of this MCP server).
+- **Project scope and verification boundary**: The implemented Taobao tools in `mcp-cn-commerce` are **read-only** (order and refund lookup only per the [implemented TOP contracts](taobao-contract.md); no order management, shipping, or write operations), and real-merchant live validation is still pending (`live_verified: false`; see the [Taobao live-acceptance record](live-acceptance/taobao.md)).
+
+To investigate a specific TOP blocker, share the application category, API name, environment, and a redacted error code or screenshot. Never post `AppSecret`, access/refresh tokens, authorization codes, or buyer PII.
 
 ### Which AI clients work?
 

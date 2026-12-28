@@ -17,8 +17,8 @@
 # calls still use httpx, so both HTTP stacks are present by design.
 #
 # Use:  pip install -r requirements-lock.txt
-mcp==2.3.0
-mcp-types==2.3.0
+mcp==2.4.1
+mcp-types==2.4.1
 httpx==0.29.0
 annotated-types==0.8.0
 anyio==4.16.0
